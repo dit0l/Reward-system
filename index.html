@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Система поощрений</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      max-width: 480px;
+      margin: 40px auto;
+      background: #fff7f9;
+      color: #4a1f35;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #d8a1b4;
+    }
+    h1 {
+      text-align: center;
+      color: #8b3a62;
+    }
+    input[type=number] {
+      width: 80px;
+      font-size: 1.2em;
+      padding: 6px;
+      border: 2px solid #d8a1b4;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+    button {
+      font-size: 1.1em;
+      padding: 6px 14px;
+      background: #8b3a62;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #a24a74;
+    }
+    .points {
+      font-size: 1.4em;
+      font-weight: bold;
+      margin-top: 20px;
+      text-align: center;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      background: #f9f4f7;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #d8a1b4;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Система поощрений</h1>
+
+  <p>Введите количество прочитанных страниц:</p>
+  <input type="number" id="pagesInput" min="1" value="1" />
+  <button onclick="addPoints()">Добавить очки</button>
+
+  <div class="points">Очков накоплено: <span id="points">0</span></div>
+
+  <h2>Награды</h2>
+  <ul id="rewardsList">
+    <li data-cost="20">Массаж плеч — 20 очков</li>
+    <li data-cost="30">Ужин, приготовленный мужем — 30 очков</li>
+    <li data-cost="40">Вечер сериала по выбору — 40 очков</li>
+    <li data-cost="50">Завтрак в постель — 50 очков</li>
+    <li data-cost="60">30 минут отдыха — 60 очков</li>
+    <li data-cost="100">Поход в кафе — 100 очков</li>
+    <li data-cost="150">Небольшой подарок — 150 очков</li>
+    <li data-cost="200">Романтический вечер — 200 очков</li>
+    <li data-cost="300">Поездка на выходные — 300 очков</li>
+    <li data-cost="400">«День для неё» — 400 очков</li>
+    <li data-cost="500">Крупный подарок — 500 очков</li>
+    <li data-cost="600">Одно желание — 600 очков</li>
+  </ul>
+
+  <script>
+    let points = 0;
+    const pointsSpan = document.getElementById("points");
+    const rewardsList = document.getElementById("rewardsList");
+
+    function addPoints() {
+      const pagesInput = document.getElementById("pagesInput");
+      const pages = parseInt(pagesInput.value);
+      if (pages > 0) {
+        points += pages; // 1 страница = 1 очко
+        pointsSpan.textContent = points;
+        alert(`Добавлено ${pages} очков! Всего: ${points}`);
+      } else {
+        alert("Введите корректное число страниц.");
+      }
+      pagesInput.value = 1;
+    }
+
+    rewardsList.addEventListener("click", (e) => {
+      const li = e.target.closest("li");
+      if (!li) return;
+      const cost = parseInt(li.getAttribute("data-cost"));
+      if (points >= cost) {
+        if (confirm(`Потратить ${cost} очков на: "${li.textContent}"?`)) {
+          points -= cost;
+          pointsSpan.textContent = points;
+          alert("Награда активирована! Поздравляем!");
+        }
+      } else {
+        alert(`Недостаточно очков. Нужно ${cost}, у вас: ${points}`);
+      }
+    });
+  </script>
+
+</body>
+</html>
